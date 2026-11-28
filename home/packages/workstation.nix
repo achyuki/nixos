@@ -2,10 +2,11 @@
 {
   home.packages = with pkgs; [
     gimp
-    #kdePackages.kdenlive
+    kdePackages.kdenlive
     #davinci-resolve
-    #inkscape
-    #krita
-    #blender
+    inkscape
+    krita
+    blender
+    kicad
   ];
 }
