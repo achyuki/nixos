@@ -1785,5 +1785,6 @@
   "radiusMode": "scale",
   "niriLayoutRadiusOverride": -1,
   "matugenScheme": "scheme-tonal-spot",
-  "matugenSourceMode": "dominant"
+  "matugenSourceMode": "dominant",
+  "notepadFontSize": 12
 }
