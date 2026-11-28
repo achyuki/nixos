@@ -1,6 +1,9 @@
 { pkgs, inputs, ... }:
 {
-  programs.noctalia-shell = {
+  home.packages = [
+    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+  programs.noctalia = {
     enable = true;
   };
 }

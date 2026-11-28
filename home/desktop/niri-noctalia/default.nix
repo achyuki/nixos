@@ -1,9 +1,8 @@
 { inputs, ... }:
 {
   imports = with inputs; [
-    niri.homeModules.niri
     noctalia.homeModules.default
-    ./niri
+    ./niri.nix
     ./noctalia.nix
 
     ../components/dolphin.nix
