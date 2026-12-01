@@ -62,6 +62,12 @@ let
   });
   kernelPackages = pkgs.linuxPackagesFor kernel;
 
+  v4l2loopback-patched = kernelPackages.v4l2loopback.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [
+      ../../../patches/v4l2loopback-fktencent.patch
+    ];
+  });
+
   # TODO: https://github.com/alsa-project/alsa-ucm-conf/pull/849 
   alsa-ucm-conf-patched = pkgs.alsa-ucm-conf.overrideAttrs (oldAttrs: {
     patches = (oldAttrs.patches or [ ]) ++ [
@@ -82,11 +88,17 @@ let
   });
 in
 {
+  boot.kernelPackages = lib.mkForce kernelPackages;
+  environment.sessionVariables = {
+    ALSA_CONFIG_UCM2 = "${alsa-ucm-conf-patched}/share/alsa/ucm2";
+  };
+
   services.udev.packages = [
     (pkgs.writeTextFile {
       name = "udev-rules-custom";
       text = ''
         SUBSYSTEM=="hidraw", GROUP="input", MODE="0660", TAG+="uaccess"
+        SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0ac3", ATTR{idProduct}=="ff0f", TAG+="uaccess"
         SUBSYSTEM=="kvmfr", GROUP="kvm", MODE="0660", TAG+="uaccess"
       '';
       destination = "/etc/udev/rules.d/70-rules-custom.rules";
@@ -131,6 +143,7 @@ in
     #"kvm.ignore_msrs=1"
   ];
   boot.extraModprobeConfig = ''
+    options v4l2loopback devices=1 video_nr=1 card_label="OBS Cam" exclusive_caps=1
     options uniwill-laptop force=1
     options kvmfr static_size_mb=64
     #options vfio-pci ids=10de:2d19,10de:22eb
@@ -147,7 +160,10 @@ in
     "nvidia_uvm"
     "nvidia_wmi_ec_backlight"
   ];*/
-  boot.extraModulePackages = with config.boot.kernelPackages; [ kvmfr ];
+  boot.extraModulePackages = [
+    config.boot.kernelPackages.kvmfr
+    v4l2loopback-patched
+  ];
   boot.kernelModules = [ "uniwill-laptop" "kvmfr" ];
   virtualisation.libvirtd.qemu.verbatimConfig = ''
     namespaces = []
@@ -160,9 +176,6 @@ in
     ]
   '';
 
-  boot.kernelPackages = lib.mkForce kernelPackages;
-  environment.sessionVariables = {
-    ALSA_CONFIG_UCM2 = "${alsa-ucm-conf-patched}/share/alsa/ucm2";
-  };
+  hardware.opentabletdriver.enable = true;
 
 }

@@ -1,0 +1,22 @@
+--- a/v4l2loopback.c
++++ b/v4l2loopback.c
+@@ -1872,6 +1872,9 @@
+ 		return -EINVAL;
+ 	bufd = &dev->buffers[index];
+ 
++	if (buf->memory == 0)
++		buf->memory = V4L2_MEMORY_MMAP;
++
+ 	switch (buf->memory) {
+ 	case V4L2_MEMORY_MMAP:
+ 		if (!(bufd->buffer.flags & V4L2_BUF_FLAG_MAPPED))
+@@ -2019,7 +2022,8 @@
+ 	int index;
+ 	struct v4l2l_buffer *bufd;
+ 
+-	if (buf->memory != V4L2_MEMORY_MMAP)
++	/* Some clients (e.g. Tencent Meeting) leave .memory unset; treat 0 as MMAP */
++	if (buf->memory != V4L2_MEMORY_MMAP && buf->memory != 0)
+ 		return -EINVAL;
+ 	if (opener->format_token & V4L2L_TOKEN_TIMEOUT) {
+ 		*buf = dev->timeout_buffer.buffer;
