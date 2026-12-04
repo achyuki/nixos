@@ -20,30 +20,28 @@
 }:
 
 let
-  version = "0.9.3";
+  pname = "flclash";
+  version = "0.9.5";
 
-  # The Git tree carries two submodules, both of which are published as
-  # separate repositories over SSH in .gitmodules, so they are fetched
-  # individually instead of with `fetchSubmodules`.
   flclashSource = fetchFromGitHub {
     owner = "chen08209";
     repo = "FlClash";
     tag = "v${version}";
-    hash = "sha256-zmJKfKyi3YaRw74uur/Rf9U3NimCG3TWIInINeD+zqs=";
+    hash = "sha256-CtFL6YtSx2K70Yhc+4O9NdcrVwuDD6LNOUZZL1NKZHE=";
   };
 
   clashMeta = fetchFromGitHub {
     owner = "chen08209";
     repo = "Clash.Meta";
-    rev = "024245dc72bc92f48237f865119afe0cd53ac9e6";
-    hash = "sha256-4eBx2dfXrrG+tJXZLINvVuiWgn3DWbUg3i9/lHUF/XA=";
+    rev = "fea29264f541cba170bb8b7dda84697aa1dbcc3b";
+    hash = "sha256-jdfcIPBJQ1C/6Rfw4E3o0nekGeXB/ryd9JY3+iwH2I0=";
   };
 
   prismUi = fetchFromGitHub {
     owner = "chen08209";
     repo = "prism_ui";
-    rev = "63450c0ac0e8e1b2c0f3ed4ad7926dc94e083185";
-    hash = "sha256-4imx9nyjrqv2up4PvB4yY6MN6icq0izHRhaesJxmqXg=";
+    rev = "cae9a43572bddb9b20b9350ef7fde3f434a758c7";
+    hash = "sha256-RbEjDlQ8drkh57dJWLV2mwKjSFrGbqFKU58keo3nTsY=";
   };
 
   src = runCommand "flclash-${version}-source" { } ''
@@ -56,8 +54,6 @@ let
     cp -r ${prismUi} $out/plugins/prism_ui
   '';
 
-  # The Go core is compiled by FlClash's own Dart build hook with a plain
-  # `go build`, so the dependencies are vendored ahead of time.
   goModules = stdenv.mkDerivation {
     pname = "flclash-go-modules";
     inherit version src;
@@ -92,12 +88,9 @@ let
     '';
 
     outputHashMode = "recursive";
-    outputHash = "sha256-hdB0z+Zd/neLRwqVcBCw8E3I/4Bla2rGsJvACPjMWw4=";
+    outputHash = "sha256-jILMA/G5GCLDlC7PBS1zbXXHVP2AdGJBnJd8XZrMzsc=";
   };
 
-  # Likewise, the Rust helper in services/helper and the flutter_rust_bridge
-  # library in plugins/rust_api are compiled by build hooks that call Cargo
-  # directly, so both lock files are vendored into one directory source.
   cargoDeps = stdenv.mkDerivation {
     pname = "flclash-cargo-deps";
     inherit version src;
@@ -111,8 +104,6 @@ let
 
     env.CARGO_HOME = "/build/cargo-home";
 
-    # Some crates ship shell scripts whose shebangs would otherwise be rewritten
-    # to a store path, which a fixed-output derivation may not reference.
     dontPatchShebangs = true;
 
     buildPhase = ''
@@ -122,9 +113,6 @@ let
       (cd services/helper && cargo vendor --locked "$PWD/../../vendor-helper" >/dev/null)
       (cd plugins/rust_api/rust && cargo vendor --locked "$PWD/../../../vendor-rust-api" >/dev/null)
 
-      # The two lock files pin different versions of a few crates, and
-      # `cargo vendor` only appends the version to names that clash inside a
-      # single run, so every crate is stored under <name>-<version>.
       mkdir vendor
       for dir in vendor-helper/* vendor-rust-api/*; do
         name="$(sed -n 's/^name = "\(.*\)"$/\1/p' "$dir/Cargo.toml" | head -n 1)"
@@ -153,12 +141,9 @@ let
     '';
 
     outputHashMode = "recursive";
-    outputHash = "sha256-h68gE1pLIxyhWi7QdjLw+NHkFwaFGXZmWutQrV7J/KA=";
+    outputHash = "sha256-Wi3Le+7PcwH8zqRRq7zd9KwQqlNWStKv5ilTOflCHdM=";
   };
 
-  # native_toolchain_rust, which builds the flutter_rust_bridge library, insists
-  # on driving Cargo through rustup. Nixpkgs ships exactly the toolchain pinned
-  # in rust-toolchain.toml, so a shim is enough.
   rustup = writeShellScriptBin "rustup" ''
     case "$1" in
       run)
@@ -176,13 +161,8 @@ let
 in
 
 flutter.buildFlutterApplication {
-  pname = "flclash";
-  inherit version src;
+  inherit pname version src;
 
-  # The Dart frontend takes the language version of the root package from
-  # pubspec.lock's aggregate `sdks` field, which here records the constraints of
-  # the resolved dependencies (>=3.13.2). That is newer than what the app itself
-  # declares, where 3.10 semantics are still required.
   pubspecLock =
     let
       lock = lib.importJSON ./pubspec.lock.json;
@@ -193,19 +173,11 @@ flutter.buildFlutterApplication {
         dart = ">=3.10.0 <4.0.0";
       };
     };
-  gitHashes = lib.importJSON ./git-hashes.json;
 
   flutterBuildFlags = [ "--dart-define=APP_ENV=stable" ];
 
-  # The in-app autostart toggle records `Platform.resolvedExecutable`, which is
-  # the bundle binary here; starting that directly skips the launcher wrapper
-  # (LD_LIBRARY_PATH and the gapps environment), so native assets such as
-  # librust_api.so cannot be found. The patch points the entry at the wrapper
-  # and rewrites it on every start so an upgrade replaces the stale path.
   patches = [ ./autostart-wrapper.patch ];
 
-  # sqlcipher_flutter_libs 0.7.0+eol is an empty placeholder: it ships no
-  # CMakeLists.txt to patch, and the default nixpkgs builder expects one.
   customSourceBuilders.sqlcipher_flutter_libs = { src, ... }: src;
 
   nativeBuildInputs = [
@@ -225,21 +197,14 @@ flutter.buildFlutterApplication {
   ];
 
   preBuild = ''
-    # FlClash's build hook writes libclash/ into the root of the workspace it
-    # resolves, and pub2nix points the workspace's path dependencies at the
-    # read-only store copy, so re-point them at the build tree.
     substituteInPlace .dart_tool/package_config.json \
       --replace-fail "file://${src}" "file://$PWD"
 
-    # The Dart build hook drives `go build` and `cargo build` from the source
-    # tree, so point both of them at the pre-fetched dependencies.
     cp -r ${goModules}/vendor core/vendor
 
     export HOME=$TMPDIR
     export GOCACHE=$TMPDIR/go-cache
 
-    # Flutter runs the Dart build hooks with an environment it composes itself,
-    # so the Cargo source replacement goes where Cargo always looks, $HOME/.cargo.
     mkdir -p "$HOME/.cargo"
     cat > "$HOME/.cargo/config.toml" <<EOF
     [source.crates-io]
@@ -247,6 +212,9 @@ flutter.buildFlutterApplication {
 
     [source.vendored-sources]
     directory = "${cargoDeps}/vendor"
+
+    [env]
+    PKG_CONFIG_PATH = "''${PKG_CONFIG_PATH}"
     EOF
     export CARGO_NET_OFFLINE=true
   '';
@@ -254,26 +222,26 @@ flutter.buildFlutterApplication {
   postInstall = ''
     install -Dm 444 ${./flclash.desktop} $out/share/applications/flclash.desktop
     install -Dm 444 assets/images/icon.png $out/share/icons/hicolor/512x512/apps/flclash.png
-
-    # The bundle-level files are linked into bin by the Flutter install phase,
-    # but only the executables belong there: the Dart fixup hook wraps every
-    # entry and refuses anything that is not executable.
     rm -f $out/bin/manifest.json
   '';
 
-  preFixup = ''
-    gappsWrapperArgs+=(
-      # Native assets built by the Dart build hook, such as the
-      # flutter_rust_bridge library, are opened by bare file name from inside
-      # libflutter_linux_gtk.so, whose own RPATH does not cover the bundle.
-      --prefix LD_LIBRARY_PATH : "$out/app/$pname/lib"
-      # The tray and the keyring are opened at runtime as well.
-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libayatana-appindicator libsecret ]}"
-    )
-  '';
+  extraWrapProgramArgs = [
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    "${placeholder "out"}/app/${pname}/lib"
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    (lib.makeLibraryPath [
+      libayatana-appindicator
+      libsecret
+    ])
+    "--run"
+    "LD_LIBRARY_PATH=\${LD_LIBRARY_PATH//'\"'/}"
+  ];
 
   passthru = {
-    # Keeps the generated lock file reproducible; see the update notes in README.
     pubspecSource = runCommand "pubspec.lock.json" {
       inherit src;
       nativeBuildInputs = [ yq-go ];
