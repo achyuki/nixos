@@ -1,6 +1,6 @@
 { modules, ... }:
 let
-  nixosVersion = "26.05";
+  nixosVersion = "26.11";
   hostName = "atropine";
 in
 {

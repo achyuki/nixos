@@ -1029,6 +1029,13 @@
           "launcherLogoSizeOffset": 0
         },
         {
+          "id": "memUsage",
+          "enabled": true,
+          "minimumWidth": false,
+          "showSwap": false,
+          "showInGb": false
+        },
+        {
           "id": "clock",
           "enabled": true,
           "clockCompactMode": false
@@ -1130,13 +1137,6 @@
           "id": "cpuUsage",
           "enabled": false,
           "minimumWidth": false
-        },
-        {
-          "id": "memUsage",
-          "enabled": true,
-          "minimumWidth": false,
-          "showSwap": false,
-          "showInGb": false
         },
         {
           "id": "battery",

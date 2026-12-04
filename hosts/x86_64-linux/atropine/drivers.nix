@@ -79,8 +79,6 @@ let
     passthru = old.passthru // {
       open = old.passthru.open.overrideAttrs (prev: {
         patches = (prev.patches or [ ]) ++ [
-          # TODO
-          ../../../patches/nvidia-open-615.78.08-linux-7.4-rc1.patch
           ../../../patches/nvidia-open-rtd3-fix.patch
         ];
       });
