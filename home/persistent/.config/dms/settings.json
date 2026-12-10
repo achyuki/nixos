@@ -1772,7 +1772,7 @@
     }
   },
   "frameThickness": 5,
-  "configVersion": 50,
+  "configVersion": 51,
   "lockScreenWidgetInstances": [
     {
       "id": "lock_clock",

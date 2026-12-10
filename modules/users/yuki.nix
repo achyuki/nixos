@@ -29,6 +29,7 @@ in
         "libvirtd"
         "input"
         "wireshark"
+        "dialout"
       ];
       hashedPasswordFile = config.age.secrets.password00.path;
       openssh.authorizedKeys.keys = [
