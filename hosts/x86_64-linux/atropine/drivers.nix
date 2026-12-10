@@ -1,19 +1,14 @@
 { config, pkgs, lib, ... }:
 let
-  modDirVersion = "7.4.0-rc3";
+  modDirVersion = "7.4.0-rc6";
   kernel = (pkgs.buildLinux {
     src = pkgs.fetchzip {
-        url = "https://github.com/torvalds/linux/archive/refs/tags/v7.4-rc3.tar.gz";
-        hash = "sha256-Rj3JJU5xpoDEpIr2ukwAmyJkFguNRWvK8m2JUOykA18=";
+        url = "https://github.com/torvalds/linux/archive/refs/tags/v7.4-rc6.tar.gz";
+        hash = "sha256-rEwk8f8ohDRuGbhUiHBP6A0Qo6sufeG1kg/6MSjazJY=";
       };
     kernelPatches = with pkgs.kernelPatches; [
       bridge_stp_helper
       request_key_helper
-      {
-        # TODO: https://lore.kernel.org/all/20261116075101.862234-2-qianghua.wang@senarytech.com
-        name = "sn6245-ptl";
-        patch = ../../../patches/sn6245-ptl.patch;
-      }
       {
         name = "sn624x-soundwire-status";
         patch = ../../../patches/sn624x-soundwire-status.patch;
@@ -46,7 +41,7 @@ let
         export CCACHE_SLOPPINESS=random_seed
       '';
     };
-    version = "7.4-rc3";
+    version = "7.4-rc6";
     inherit modDirVersion;
     ignoreConfigErrors = true;
   }).overrideAttrs (old: {
@@ -91,8 +86,8 @@ in
     ALSA_CONFIG_UCM2 = "${alsa-ucm-conf-patched}/share/alsa/ucm2";
   };
 
-  services.udev.packages = [
-    (pkgs.writeTextFile {
+  services.udev.packages = with pkgs; [
+    (writeTextFile {
       name = "udev-rules-custom";
       text = ''
         SUBSYSTEM=="hidraw", GROUP="input", MODE="0660", TAG+="uaccess"
@@ -104,7 +99,8 @@ in
         ${config.systemd.package}/bin/udevadm verify --resolve-names=late $out/etc/udev/rules.d/70-rules-custom.rules
       '';
     })
-    pkgs.localPkgs.uu-remote-linux
+    localPkgs.uu-remote-linux
+    openocd
   ];
 
   hardware.graphics = {
