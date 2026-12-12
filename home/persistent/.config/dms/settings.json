@@ -479,7 +479,7 @@
     {
       "id": "default",
       "name": "default",
-      "enabled": true,
+      "enabled": false,
       "position": 1,
       "screenPreferences": [
         "all"
@@ -1169,7 +1169,7 @@
     {
       "id": "bar1795875181962",
       "name": "topdock",
-      "enabled": false,
+      "enabled": true,
       "position": 0,
       "screenPreferences": [
         "all"
@@ -1412,10 +1412,10 @@
       "barLengthPercent": 78
     },
     {
-      "id": "bar1795877822103",
-      "name": "left",
+      "id": "bar1797091216642",
+      "name": "light",
       "enabled": false,
-      "position": 2,
+      "position": 0,
       "screenPreferences": [
         "all"
       ],
@@ -1429,24 +1429,7 @@
           "launcherLogoColorOverride": "primary",
           "launcherLogoBrightness": 0.5,
           "launcherLogoContrast": 1,
-          "launcherLogoSizeOffset": 3
-        },
-        {
-          "id": "dankKDEConnect",
-          "enabled": true
-        },
-        {
-          "id": "quickCapture",
-          "enabled": true
-        },
-        {
-          "id": "battery",
-          "enabled": true,
-          "showBatteryPercent": true,
-          "showBatteryPercentOnlyOnBattery": false,
-          "showBatteryTime": false,
-          "showBatteryTimeOnlyOnBattery": false,
-          "batteryDirection": "vertical"
+          "launcherLogoSizeOffset": 5
         },
         {
           "id": "sysmon",
@@ -1462,51 +1445,13 @@
           ]
         },
         {
-          "id": "music",
-          "enabled": true,
-          "mediaSize": 1
-        },
-        {
           "id": "clock",
           "enabled": true,
-          "clockCompactMode": true,
-          "clockDateOrder": "timeFirst"
-        }
-      ],
-      "centerWidgets": [
-        {
-          "id": "sysmon",
-          "enabled": false,
-          "popout": "processes",
-          "metrics": [
-            {
-              "device": "net",
-              "vals": [
-                "down",
-                "up"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "appsDock",
-          "enabled": false,
-          "runningAppsCompactMode": true,
-          "runningAppsCurrentWorkspace": false,
-          "barShowOverflowBadge": false,
-          "appsDockHideIndicators": false,
-          "appsDockColorizeActive": false,
-          "appsDockEnlargeOnHover": true,
-          "appsDockEnlargePercentage": 125,
-          "appsDockIconSizePercentage": 180,
-          "appsDockSpacing": 6,
-          "appsDockActiveColorMode": "primary",
-          "launcherEnabled": false,
-          "launcherLogoMode": "os"
+          "clockCompactMode": false
         },
         {
           "id": "workspaceSwitcher",
-          "enabled": true,
+          "enabled": false,
           "showWorkspaceIndex": false,
           "showWorkspaceName": false,
           "showWorkspacePadding": false,
@@ -1546,6 +1491,46 @@
           "workspaceUnfocusedMonitorBorderColor": "primary",
           "workspaceUnfocusedMonitorBorderCustomColor": "#6750A4",
           "workspaceUnfocusedMonitorBorderThickness": 2
+        },
+        {
+          "id": "appsDock",
+          "enabled": true,
+          "runningAppsCompactMode": true,
+          "runningAppsCurrentWorkspace": false,
+          "barShowOverflowBadge": false,
+          "appsDockHideIndicators": false,
+          "appsDockColorizeActive": false,
+          "appsDockEnlargeOnHover": true,
+          "appsDockEnlargePercentage": 125,
+          "appsDockIconSizePercentage": 150,
+          "appsDockSpacing": 6,
+          "appsDockActiveColorMode": "primary",
+          "launcherEnabled": false,
+          "launcherLogoMode": "os"
+        },
+        {
+          "id": "music",
+          "enabled": true,
+          "mediaSize": 1
+        }
+      ],
+      "centerWidgets": [
+        {
+          "id": "sysmon",
+          "enabled": true,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "net",
+              "graph": false,
+              "on": true,
+              "vals": [
+                "down",
+                "up"
+              ]
+            }
+          ],
+          "colorMode": "default"
         }
       ],
       "rightWidgets": [
@@ -1568,6 +1553,10 @@
           "enabled": true
         },
         {
+          "id": "quickCapture",
+          "enabled": true
+        },
+        {
           "id": "sysmon",
           "enabled": false,
           "popout": "processes",
@@ -1581,8 +1570,20 @@
           ]
         },
         {
+          "id": "battery",
+          "enabled": true,
+          "showBatteryPercent": true,
+          "showBatteryPercentOnlyOnBattery": false,
+          "showBatteryTime": false,
+          "showBatteryTimeOnlyOnBattery": false
+        },
+        {
           "id": "dockerManager",
           "enabled": false
+        },
+        {
+          "id": "dankKDEConnect",
+          "enabled": true
         },
         {
           "id": "controlCenterButton",
@@ -1608,15 +1609,15 @@
         }
       ],
       "spacing": 4,
-      "innerPadding": 2,
+      "innerPadding": 4,
       "bottomGap": 0,
-      "transparency": 0.9,
+      "transparency": 0.85,
       "widgetTransparency": 1,
       "squareCorners": false,
       "noBackground": true,
       "gothCornersEnabled": true,
-      "gothCornerRadiusOverride": false,
-      "gothCornerRadiusValue": 12,
+      "gothCornerRadiusOverride": true,
+      "gothCornerRadiusValue": 21,
       "borderEnabled": false,
       "borderColor": "surfaceText",
       "borderOpacity": 1,
@@ -1654,82 +1655,7 @@
       "barInsetPadding": 6,
       "batteryColorMode": "lowcharging",
       "widgetFollowInterfaceStyle": true,
-      "hideOnLastDisplay": false,
-      "island": false,
-      "dot": false,
-      "islandNotch": false,
-      "islandFloating": false,
-      "islandPlacement": "free",
-      "islandOuterGap": 4,
-      "islandRouteLauncher": "island",
-      "islandRouteControlCenter": "follow",
-      "islandRouteNotificationCenter": "follow",
-      "islandRouteClipboard": "follow",
-      "islandRoutePowerMenu": "follow",
-      "islandInteractionMode": "hybrid",
-      "islandDashTabs": false,
-      "islandMediaLyrics": false,
-      "islandMediaAutoSwitch": false,
-      "islandNotificationPopups": true,
-      "islandNotificationExpand": false,
-      "islandPalette": "default",
-      "islandHighContrast": false,
-      "islandHomeCompactTight": false,
-      "islandPillShape": false,
-      "islandCompactColor": "cardSurface",
-      "islandExpandedColor": "cardSurface",
-      "islandExpandedOpacity": -1,
-      "islandActivityColors": false,
-      "islandSatellitesEnabled": true,
-      "islandSatelliteBackground": false,
-      "islandSystemOsd": true,
-      "islandHomeClockDisplay": "both",
-      "islandHomeLayout": [
-        {
-          "id": "workspaces",
-          "enabled": false
-        },
-        {
-          "id": "media",
-          "enabled": true
-        },
-        {
-          "id": "clock",
-          "enabled": true
-        },
-        {
-          "id": "weather",
-          "enabled": true
-        },
-        {
-          "id": "status",
-          "enabled": false
-        },
-        {
-          "id": "volume",
-          "enabled": false
-        },
-        {
-          "id": "brightness",
-          "enabled": false
-        },
-        {
-          "id": "notifications",
-          "enabled": true
-        },
-        {
-          "id": "privacy",
-          "enabled": true
-        },
-        {
-          "id": "keyboardLayout",
-          "enabled": false
-        },
-        {
-          "id": "tray",
-          "enabled": false
-        }
-      ]
+      "hideOnLastDisplay": false
     }
   ],
   "desktopWidgetInstances": [
@@ -1791,7 +1717,7 @@
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
-        "autoPosition": true,
+        "autoPosition": false,
         "colorMode": "default",
         "customColor": "#ffffff"
       }
@@ -1833,7 +1759,7 @@
           "all"
         ],
         "syncPositionAcrossScreens": true,
-        "mode": 3
+        "mode": 2
       }
     },
     {
@@ -1859,7 +1785,7 @@
           "all"
         ],
         "syncPositionAcrossScreens": true,
-        "shape": "round"
+        "shape": "cookie9"
       }
     }
   ],
@@ -1881,7 +1807,7 @@
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
-        "autoPosition": true,
+        "autoPosition": false,
         "colorMode": "default",
         "customColor": "#ffffff"
       }
@@ -1937,7 +1863,7 @@
           "all"
         ],
         "syncPositionAcrossScreens": true,
-        "shape": "round"
+        "shape": "cookie9"
       }
     },
     {
@@ -1994,5 +1920,13 @@
   "matugenScheme": "scheme-tonal-spot",
   "matugenSourceMode": "dominant",
   "notepadFontSize": 12,
-  "controlCenterColumns": 8
+  "controlCenterColumns": 8,
+  "osdPosition": 0,
+  "notificationPopupBodyInvokesAction": true,
+  "notificationShowTimeoutBar": false,
+  "notificationOverlayEnabled": false,
+  "notificationCompactMode": true,
+  "acSuspendBehavior": 0,
+  "lockScreenFontFamily": "Maple Mono Normal NF SemiBold",
+  "lockScreenBlurStrength": 60
 }
