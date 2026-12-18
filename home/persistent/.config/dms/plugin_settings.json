@@ -18,7 +18,7 @@
     "enabled": true,
     "catSizePercent": 95,
     "waitingTimeout": 5,
-    "showMetrics": false,
+    "showMetrics": true,
     "catColorMode": "classic",
     "mouseEnabled": false,
     "enableBlinking": true,

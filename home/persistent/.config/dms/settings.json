@@ -476,7 +476,7 @@
   "fadeToDpmsGracePeriod": 1,
   "terminalsAlwaysDark": true,
   "matugenTemplateNeovim": true,
-  "notificationHistoryMaxAgeDays": 3,
+  "notificationHistoryMaxAgeDays": 1,
   "osdMediaPlaybackEnabled": true,
   "osdPowerProfileEnabled": true,
   "screenPreferences": {
@@ -1209,6 +1209,10 @@
           ]
         },
         {
+          "id": "dankKDEConnect",
+          "enabled": true
+        },
+        {
           "id": "clock",
           "enabled": true,
           "clockCompactMode": false
@@ -1340,10 +1344,6 @@
         {
           "id": "dockerManager",
           "enabled": false
-        },
-        {
-          "id": "dankKDEConnect",
-          "enabled": true
         },
         {
           "id": "controlCenterButton",
@@ -1940,5 +1940,38 @@
   "lockScreenBlurStrength": 60,
   "appDrawerSectionViewModes": {
     "apps": "icons"
-  }
+  },
+  "lockAtStartup": false,
+  "notificationRules": [
+    {
+      "enabled": true,
+      "field": "appName",
+      "pattern": "WeChat",
+      "matchType": "exact",
+      "action": "mute",
+      "urgency": "default",
+      "bypassDnd": false,
+      "conditions": []
+    },
+    {
+      "enabled": true,
+      "field": "appName",
+      "pattern": "gram",
+      "matchType": "contains",
+      "action": "mute",
+      "urgency": "default",
+      "bypassDnd": false,
+      "conditions": []
+    },
+    {
+      "enabled": true,
+      "field": "appName",
+      "pattern": "QQ",
+      "matchType": "exact",
+      "action": "mute",
+      "urgency": "default",
+      "bypassDnd": false,
+      "conditions": []
+    }
+  ]
 }
