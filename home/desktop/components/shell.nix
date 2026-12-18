@@ -8,18 +8,25 @@
     functions = {
       fish_greeting = "";
     };
-    interactiveShellInit = ''
-      fish_config theme choose "Rosé Pine"
+    shellInit = ''
       set -gx LANG en_US.UTF-8
       set -gx LC_MESSAGES en_US.UTF-8
-      #set -gx GPG_TTY $(tty)
       set -gx NIXPKGS_ALLOW_UNFREE 1
       set -gx IDAPYTHON_VENV_EXECUTABLE ~/.idapro/venv/bin/python3
+      test -f ~/.venv/bin/activate.fish && source ~/.venv/bin/activate.fish
+    '';
+    interactiveShellInit = ''
+      fish_config theme choose "Rosé Pine"
+      #set -gx GPG_TTY $(tty)
     '';
     plugins = with pkgs.fishPlugins; [
       {
         name = "z";
         src = z.src;
+      }
+      {
+        name = "fzf";
+        src = fzf-fish.src;
       }
       {
         name = "autopair";

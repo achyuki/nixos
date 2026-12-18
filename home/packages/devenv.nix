@@ -6,7 +6,8 @@
       gcc clang-tools gdb
       gnumake cmake
       rustup
-      (python3.withPackages (ps: with ps; [ pip ])) uv
+      #(python3.withPackages (ps: with ps; [ pip ]))
+      python3 uv
       nodejs_26 pnpm
       nixd nixfmt
       chsrc

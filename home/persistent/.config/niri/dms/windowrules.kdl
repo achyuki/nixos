@@ -50,6 +50,12 @@ window-rule {
     default-window-height { fixed 800; }
 }
 
+// @id=wr_1797591250597808747 @name=google-chrome
+window-rule {
+    match app-id="^google-chrome$"
+    opacity 1.00
+}
+
 // @id=dms-window-opaque @name=DMS Window Opaque
 window-rule {
     match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
