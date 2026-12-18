@@ -1,4 +1,4 @@
-# [Hotkey]
+[Hotkey]
 # Enumerate when holding modifier of Toggle key
 # EnumerateWithTriggerKeys=True
 # Consume redundant Activate/Deactivate key
@@ -44,8 +44,8 @@
 # [Hotkey/NextCandidate]
 # 0=Tab
 
-# [Hotkey/TogglePreedit]
-# 0=Control+Alt+P
+[Hotkey/TogglePreedit]
+0=Control+Alt+O
 
 [Behavior]
 # Activate input method by default

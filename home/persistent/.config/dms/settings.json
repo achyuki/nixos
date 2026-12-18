@@ -210,16 +210,25 @@
     {
       "id": "runningApps",
       "enabled": true,
-      "w": 4,
+      "w": 3.5,
       "h": 1,
       "small": true,
-      "col": 2.5,
+      "col": 3.5,
       "row": 5
     },
     {
       "id": "builtin_tailscale",
       "enabled": true,
       "w": 2.5,
+      "h": 1,
+      "col": 1,
+      "row": 5,
+      "small": true
+    },
+    {
+      "id": "doNotDisturb",
+      "enabled": true,
+      "w": 1,
       "h": 1,
       "col": 0,
       "row": 5,
@@ -1928,5 +1937,8 @@
   "notificationCompactMode": true,
   "acSuspendBehavior": 0,
   "lockScreenFontFamily": "Maple Mono Normal NF SemiBold",
-  "lockScreenBlurStrength": 60
+  "lockScreenBlurStrength": 60,
+  "appDrawerSectionViewModes": {
+    "apps": "icons"
+  }
 }
